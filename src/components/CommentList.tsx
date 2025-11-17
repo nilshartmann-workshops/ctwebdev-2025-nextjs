@@ -1,10 +1,13 @@
 import { fetchComments } from "@/queries";
 
 type CommentListProps = {
-  donutId: string;
+  params: Promise<{ donutId: string }>;
 };
 
-export default async function CommentList({ donutId }: CommentListProps) {
+export default async function CommentList({ params }: CommentListProps) {
+  console.log("Render CommentList");
+  const { donutId } = await params;
+
   // todo:
   // load comments from backend
   //
@@ -25,11 +28,16 @@ export default async function CommentList({ donutId }: CommentListProps) {
   //  ----> ...and use this line instead to load comments here:
   const comments = await fetchComments(donutId);
 
-  return comments.map((c) => (
-    <div key={c.id} className={"CommentItem"}>
-      <p>
-        {c.text} <span className={"text-dough"}>({c.author})</span>
-      </p>
+  return (
+    <div>
+      {new Date().toLocaleTimeString()}
+      {comments.map((c) => (
+        <div key={c.id} className={"CommentItem"}>
+          <p>
+            {c.text} <span className={"text-dough"}>({c.author})</span>
+          </p>
+        </div>
+      ))}
     </div>
-  ));
+  );
 }

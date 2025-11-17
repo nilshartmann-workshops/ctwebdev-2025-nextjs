@@ -8,6 +8,7 @@ const ky = _ky.extend({
 });
 
 export const fetchDonutDetails = async (donutId: string) => {
+  "use cache";
   try {
     console.log("Loading Donut", donutId);
     const response = await ky
