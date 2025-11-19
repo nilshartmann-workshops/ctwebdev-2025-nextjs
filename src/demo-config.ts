@@ -1,4 +1,5 @@
 // run 'start:clean'
 export const showCurrentTime = true;
 
-export const showBreakingNews = false;
+// run 'dev:clean'
+export const showBreakingNews = true;

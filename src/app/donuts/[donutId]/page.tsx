@@ -42,7 +42,8 @@ export default async function DonutDetailPage({
     <DonutDetail
       donutPromise={donutPromise}
       comments={
-        <Suspense fallback={<CommentLoadingIndicator />}>
+        // imho bug in Next.js -> we have to specify key prop here?
+        <Suspense key="..." fallback={<CommentLoadingIndicator />}>
           <CommentList commentsPromise={commentListPromise} />
         </Suspense>
       }

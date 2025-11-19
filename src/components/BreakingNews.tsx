@@ -1,3 +1,4 @@
+"use client";
 import { ReactNode, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { Marquee } from "@/components/Marquee";
@@ -9,6 +10,10 @@ interface BreakingNewsProps {
 export default function BreakingNews({ children }: BreakingNewsProps) {
   // 🔎 Same "regular" React implementation as in TanStack Start example
   // -> but does not work 😵‍💫
+  // 💡 make this a client component
+  // 🔎 watch what happens when we naviagte
+  //     -> state is preserved
+
   const [visible, setVisible] = useState(false);
 
   const buttonClassName = twMerge(
