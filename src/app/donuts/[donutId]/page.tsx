@@ -1,5 +1,8 @@
-import { fetchDonutDetails } from "@/queries";
+import { fetchComments, fetchDonutDetails } from "@/queries";
 import DonutDetail from "@/components/DonutDetail";
+import CommentList from "@/components/CommentList";
+import { Suspense } from "react";
+import CommentLoadingIndicator from "@/components/CommentListLoadingIndicator";
 
 type DonutDetailPageProps = {
   // 💡 Note: route params are passed as promises in Next.js
@@ -16,6 +19,16 @@ export default async function DonutDetailPage({
     .then((p) => p.donutId)
     .then((donutId) => fetchDonutDetails(donutId));
 
+  // same as above, different endpoints
+  //  🔎 Note that both requests are running in parallel
+  //  🔎 Note that our loading indicator blocks the whole page
+  //  💡 Add Suspense around
+  //     🔎 Rendered RSC is streamd over same connection
+  //        (similiar to TS start)
+  const commentListPromise = params
+    .then((p) => p.donutId)
+    .then((donutId) => fetchComments(donutId));
+
   // run 'start:clean'
   //  🔎 Inspect Network-Tab
   //     - What do we see?
@@ -23,5 +36,14 @@ export default async function DonutDetailPage({
   //       -> RSC Payload (more on that later)
   //     -> as second example take the landing page
   //       -> completly rendered
-  return <DonutDetail donutPromise={donutPromise} />;
+  return (
+    <DonutDetail
+      donutPromise={donutPromise}
+      comments={
+        <Suspense fallback={<CommentLoadingIndicator />}>
+          <CommentList commentsPromise={commentListPromise} />
+        </Suspense>
+      }
+    />
+  );
 }
