@@ -34,7 +34,7 @@ export default function LandingPage() {
 
       <div className="mb-8 shrink-0">
         <h2 className="font-caveat mb-2 text-center text-4xl font-bold text-pink-700 md:text-6xl">
-          Built with React, boosted by TanStack 🤤
+          Built with React, rendered by Next.js 🤤
         </h2>
       </div>
     </div>

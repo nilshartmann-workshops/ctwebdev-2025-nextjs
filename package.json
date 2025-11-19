@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 20000",
     "dev:clean": "rm -rf .tsconfig.tsbuildinfo .next && next dev -p 20000",
+    "start:clean": "rm -rf .tsconfig.tsbuildinfo .next && next build && next start -p 20000",
+    "dev": "next dev -p 20000",
     "check": "pnpm lint && pnpm prettier:check && pnpm check:ts",
     "check:ts": "rm -rf .tsconfig.tsbuildinfo .next && tsc --noEmit --skipLibCheck",
     "build": "next build",
     "build:clean": "rm -rf .next && next build",
     "start": "next start -p 20000",
-    "start:clean": "rm -rf .tsconfig.tsbuildinfo .next && next build && next start -p 20000",
     "lint": "eslint .",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write ."

@@ -1,36 +1,19 @@
 import { fetchComments } from "@/queries";
+import { DonutCommentDtoList } from "@/types";
+import CurrentTime from "@/components/CurrentTime";
 
 type CommentListProps = {
-  params: Promise<{ donutId: string }>;
+  commentsPromise: Promise<DonutCommentDtoList>;
 };
-
-export default async function CommentList({ params }: CommentListProps) {
+export default async function CommentList({
+  commentsPromise,
+}: CommentListProps) {
   console.log("Render CommentList");
-  const { donutId } = await params;
-
-  // todo:
-  // load comments from backend
-  //
-  // ----> copy into src/queries.ts:
-  // export const fetchCommentsOpts = (donutId: string) =>
-  //   queryOptions({
-  //     queryKey: ["donuts", "detail", donutId, "comments"],
-  //     async queryFn() {
-  //       const r = await ky
-  //         .get(`http://localhost:7200/api/donuts/${donutId}/comments`)
-  //         .json();
-  //       return DonutCommentDtoList.parse(r);
-  //     },
-  //   });
-  //  -------------------------------
-  //  ----> remove this line:
-  // const comments: DonutCommentDtoList = [];
-  //  ----> ...and use this line instead to load comments here:
-  const comments = await fetchComments(donutId);
+  const comments = await commentsPromise;
 
   return (
-    <div>
-      {new Date().toLocaleTimeString()}
+    <div className={"flex flex-col items-center gap-y-8"}>
+      <CurrentTime />
       {comments.map((c) => (
         <div key={c.id} className={"CommentItem"}>
           <p>
