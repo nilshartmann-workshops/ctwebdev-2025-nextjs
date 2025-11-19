@@ -12,6 +12,8 @@ export default async function DonutDetail({
   donutPromise,
   comments,
 }: DonutDetailProps) {
+  // DonutDetail is not re-rendered
+  "use cache";
   console.log("Render DonutDetail");
   const donut = await donutPromise;
 

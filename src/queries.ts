@@ -8,6 +8,7 @@ const ky = _ky.extend({
 });
 
 export const fetchDonutDetails = async (donutId: string) => {
+  "use cache"; // <-- fetch donut does not appear any longer
   try {
     console.log("Loading Donut", donutId);
     const response = await ky
@@ -25,7 +26,7 @@ export const fetchDonutDetails = async (donutId: string) => {
 export const fetchComments = async (donutId: string) => {
   // ACHTUNG! fetchDonutDetailsOpts slow=0 setzen
   const r = await ky
-    .get(`http://localhost:7200/api/donuts/${donutId}/comments?slow=2000`)
+    .get(`http://localhost:7200/api/donuts/${donutId}/comments?slow=0`)
     .json();
   return DonutCommentDtoList.parse(r);
 };

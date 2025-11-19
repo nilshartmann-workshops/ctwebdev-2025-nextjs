@@ -17,6 +17,8 @@ export default async function DonutDetailPage({
   // we will see in a minute why we do not load data here...
   const donutPromise = params
     .then((p) => p.donutId)
+    //  donut is loaded even donut details are cached :-(
+    //   💡 cache also fetching donut
     .then((donutId) => fetchDonutDetails(donutId));
 
   // same as above, different endpoints
