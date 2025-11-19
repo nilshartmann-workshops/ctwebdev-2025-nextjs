@@ -1,5 +1,7 @@
 "use client";
 import { twMerge } from "tailwind-merge";
+import { useTransition } from "react";
+import { likeDonut } from "@/components/donut.action";
 
 type DonutLikeButtonProps = {
   donutId: string;
@@ -12,13 +14,14 @@ export default function DonutLikeButton({
   currentLikes,
   variant = "lg",
 }: DonutLikeButtonProps) {
-  const isPending = false;
+  // note: this is a client component!!!
+  const [isPending, startTransition] = useTransition();
 
-  const handleLikeClick = async () => {
-    // todo:
-    //  👉 create action
-    //  👉 invoke action
-    //  👉 add pending feedback
+  // 🔎 while submitting our "Breaking News" runs
+  const handleLikeClick = () => {
+    startTransition(async () => {
+      await likeDonut(donutId);
+    });
   };
 
   const buttonClassName = twMerge(
