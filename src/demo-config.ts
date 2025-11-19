@@ -1,3 +1,3 @@
-export const showCurrentTime = false;
+export const showCurrentTime = true;
 
 export const showBreakingNews = false;

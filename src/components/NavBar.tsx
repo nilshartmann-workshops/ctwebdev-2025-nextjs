@@ -20,19 +20,15 @@ export default function NavBar() {
           Donuts
         </Link>
       </div>
-      {showBreakingNews && (
-        <div
-          className={
-            "BgGradient ml-auto max-w-80 cursor-pointer rounded-lg p-4"
-          }
-        >
-          <BreakingNews>
-            Donut prototype triggers random flavor glitches on deploy. +++ Beta
-            donut sparks instant taste explosions—handle with care. +++ Rogue
-            glaze causes unexpected sugar spikes in the UI.
-          </BreakingNews>
-        </div>
-      )}
+      <div
+        className={"BgGradient ml-auto max-w-80 cursor-pointer rounded-lg p-4"}
+      >
+        <BreakingNews>
+          Donut prototype triggers random flavor glitches on deploy. +++ Beta
+          donut sparks instant taste explosions—handle with care. +++ Rogue
+          glaze causes unexpected sugar spikes in the UI.
+        </BreakingNews>
+      </div>
     </nav>
   );
 }
